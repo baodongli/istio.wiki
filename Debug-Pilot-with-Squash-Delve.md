@@ -12,7 +12,8 @@ Click on the above links and follow the instructions to install the required sof
 # Build Pilot With Debugger Info and Right Base Image
 The default istio build will not include debugger info in the image. The the time being, you can apply the following patch in your istio repo before starting your build:
 
-```diff --git a/pilot/docker/Dockerfile.pilot b/pilot/docker/Dockerfile.pilot
+```
+diff --git a/pilot/docker/Dockerfile.pilot b/pilot/docker/Dockerfile.pilot
 index 473152f..a9c6bb6 100644
 --- a/pilot/docker/Dockerfile.pilot
 +++ b/pilot/docker/Dockerfile.pilot
@@ -21,7 +22,6 @@ index 473152f..a9c6bb6 100644
 +FROM alpine
 ADD pilot-discovery /usr/local/bin/
 ENTRYPOINT ["/usr/local/bin/pilot-discovery"]
-```
 
 Squash requires the resulting docker image to contain the mnt directory. Therefore, the base image must satisfy that requirement.
 
@@ -36,7 +36,6 @@ make DEBUG=1 pilot
 sudo make DEBUG=1 docker.pilot
 sudo docker tag pilot:latest baodongli/pilot:
 sudo docker push baodongli/pilot:
-```
 
 # Debug Pilot
 
@@ -44,19 +43,16 @@ sudo docker push baodongli/pilot:
 
 ```
 $ kubectl get pods -n squash
-
 NAME                           READY     STATUS    RESTARTS   AGE
 squash-client-mb7cv            1/1       Running   1          3d
 squash-client-pdfks            1/1       Running   1          3d
 squash-client-wjj8w            1/1       Running   0          3d
 squash-server-8dd6b6bf-sv9s5   1/1       Running   1          2d
-```
  ‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍
 * Edit istio pilot deployment
 
 ```
 $ kubectl edit deployment -n istio-system istio-pilot
-```
 
 * With the deployment file opened by the editor, search for the container discovery that's running the pilot-discovery process. Replace its image file with the one just built. Also update imagePullPolicy to be Always.
 * Save and exit the editor.
