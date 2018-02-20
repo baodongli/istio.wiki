@@ -145,6 +145,7 @@ $ istio-proxy-cfg sds
 # Notes
 * An issue is documented in here: [Can't attach to the container after exiting the current debug session](https://github.com/solo-io/squash/issues/26).
 * Due to the event-driven nature of pilot, you may not need to manually trigger the breakpoints to be hit. For example, if you set a breakpoint for the ListClusters method in discovery.go, it will be hit constantly.
+* Since Pilot maintains a response cache, you may hit a breakpoint only once with a xDS request. It won't break any more with the following same requests until some change causes the response cache to be evicted.
 * A few advantages of using squash:
 ** You don't need to install go and delve on every worker nodes yourself
 ** [debug filter](https://github.com/solo-io/squash/blob/master/docs/platforms/istio.md) in envoy can be configured to trigger the debug-container attachment by sending a request to the microservice with a squash header. Note that this feature hasn't been fully supported yet.
