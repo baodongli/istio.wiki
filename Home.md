@@ -25,6 +25,7 @@ The default istio build will not include debugger info in the image. The the tim
 Squash requires the resulting docker image to contain the mnt directory. Therefore, the base image must satisfy that requirement.
 
 I'm using the following little script build.sh to build and push the resulting pilot image to docker.io/baodongli. You can adapt it to your needs.
+
 * cd <local istio repo root>
 * build.sh <image-tag>
 
@@ -45,12 +46,14 @@ I'm using the following little script build.sh to build and push the resulting p
 `squash-server-8dd6b6bf-sv9s5   1/1       Running   1          2d`
 ‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍
 * Edit istio pilot deployment
+
 `$ kubectl edit deployment -n istio-system istio-pilot`
 
 * With the deployment file opened by the editor, search for the container discovery that's running the pilot-discovery process. Replace its image file with the one just built. Also update imagePullPolicy to be Always.
 * Save and exit the editor.
 
 * List the istio pods.
+
 `$ kubectl get pods -n istio-system`
 `NAME                             READY     STATUS    RESTARTS   AGE`
 `istio-ca-78b58d7b5d-rmz6k        1/1       Running   0          4h`
@@ -65,6 +68,7 @@ I'm using the following little script build.sh to build and push the resulting p
 The above command sends a request to squash to debug a container <container-name> that is running inside the pod <pod-name> in the namespace <namespace>. The container's image name must be specified that is matching exactly with the one used by the running container. Squash finds which worker node the container is running on and the process id. The squash client running on that worker node will then attach to the process. Optionally, the process name to be debugged can be specified if there are multiple processes running in the container.
 
 * In the case istio pilot is running in the namespace istio-system as shown above, the command line is shown in below. The command returns a debug config id if successful.
+
 `$ squash --url=http://localhost:8001/api/v1/namespaces/squash/services/squash-server:http-squash-api/proxy/api/v2 debug-container --namespace istio-system docker.io/baodongli/pilot:0.4.0 istio-pilot-85bdbfc4dd-8qv9c discovery dlv`
 
 `Debug config id: x9os9l5zFE`
@@ -72,7 +76,9 @@ The above command sends a request to squash to debug a container <container-name
 * list squash attachments
 If the debug session is successfully launched, the list command will display where the debug session is running by providing the debugger address. Any state other than attached (or probably waiting) may indicate failure in attaching.
 
-$ squash --url=http://localhost:8001/api/v1/namespaces/squash/services/squash-server:http-squash-api/proxy/api/v2 list `attachments`
+$ squash --url=http://localhost:8001/api/v1/namespaces/squash/services/squash-server:http-squash-api/proxy/api/v2 list 
+
+`attachments`
 `State    |ID         |Debugger |Image                           |Debugger Address`
 `attached |x9os9l5zFE |dlv      |docker.io/baodongli/pilot:0.4.0 |squash-client-wjj8w.squash:38611‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍`
 ‍
