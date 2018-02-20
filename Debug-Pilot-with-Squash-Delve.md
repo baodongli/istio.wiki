@@ -1,4 +1,4 @@
-Welcome to the istio wiki!
+> Welcome to the istio wiki!
 # Prerequisites:
 * A kubernetes cluster is running properly.
 * [Golang](https://golang.org/doc/install) and [delve](http://blog.ralch.com/tutorial/golang-debug-with-delve/) has been properly installed.
@@ -39,13 +39,14 @@ I'm using the following little script build.sh to build and push the resulting p
 
 * List the squash pods
 
-> `$ kubectl get pods -n squash`
-> `NAME                           READY     STATUS    RESTARTS   AGE`
-> `squash-client-mb7cv            1/1       Running   1          3d`
-> `squash-client-pdfks            1/1       Running   1          3d`
-> `squash-client-wjj8w            1/1       Running   0          3d`
-> `squash-server-8dd6b6bf-sv9s5   1/1       Running   1          2d`
-> ‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍
+`$ kubectl get pods -n squash`
+
+`NAME                           READY     STATUS    RESTARTS   AGE`
+`squash-client-mb7cv            1/1       Running   1          3d`
+`squash-client-pdfks            1/1       Running   1          3d`
+`squash-client-wjj8w            1/1       Running   0          3d`
+`squash-server-8dd6b6bf-sv9s5   1/1       Running   1          2d`
+ ‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍
 * Edit istio pilot deployment
 
 `$ kubectl edit deployment -n istio-system istio-pilot`
