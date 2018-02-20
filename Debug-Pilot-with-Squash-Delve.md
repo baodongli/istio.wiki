@@ -32,11 +32,11 @@ I'm using the following little script build.sh to build and push the resulting p
 * build.sh <image-tag>
 
 ```
-export TAG=``$1
+export TAG=$1
 make DEBUG=1 pilot
 sudo make DEBUG=1 docker.pilot
-sudo docker tag pilot:latest baodongli/pilot:``$TAG
-sudo docker push baodongli/pilot:``$TAG
+sudo docker tag pilot:latest baodongli/pilot:$TAG
+sudo docker push baodongli/pilot:$TAG
 ```
 
 # Debug Pilot
