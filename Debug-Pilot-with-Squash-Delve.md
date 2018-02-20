@@ -20,7 +20,8 @@ index 473152f..a9c6bb6 100644
 -FROM scratch
 +FROM alpine
 ADD pilot-discovery /usr/local/bin/
-ENTRYPOINT ["/usr/local/bin/pilot-discovery"]```
+ENTRYPOINT ["/usr/local/bin/pilot-discovery"]
+```
 
 Squash requires the resulting docker image to contain the mnt directory. Therefore, the base image must satisfy that requirement.
 
@@ -29,11 +30,13 @@ I'm using the following little script build.sh to build and push the resulting p
 * cd <local istio repo root>
 * build.sh <image-tag>
 
-`export TAG=`
-`make DEBUG=1 pilot`
-`sudo make DEBUG=1 docker.pilot`
-`sudo docker tag pilot:latest baodongli/pilot:`
-`sudo docker push baodongli/pilot:`
+```
+export TAG=
+make DEBUG=1 pilot
+sudo make DEBUG=1 docker.pilot
+sudo docker tag pilot:latest baodongli/pilot:
+sudo docker push baodongli/pilot:
+```
 
 # Debug Pilot
 
