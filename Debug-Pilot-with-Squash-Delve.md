@@ -13,13 +13,21 @@ Click on the above links and follow the instructions to install the required sof
 The default istio build will not include debugger info in the image. The the time being, you can apply the following patch in your istio repo before starting your build:
 
 `diff --git a/pilot/docker/Dockerfile.pilot b/pilot/docker/Dockerfile.pilot`
+
 `index 473152f..a9c6bb6 100644`
+
 `--- a/pilot/docker/Dockerfile.pilot`
+
 `+++ b/pilot/docker/Dockerfile.pilot`
+
 `@@ -1,3 +1,3 @@`
+
 `-FROM scratch`
+
 `+FROM alpine`
+
 `ADD pilot-discovery /usr/local/bin/`
+
 `ENTRYPOINT ["/usr/local/bin/pilot-discovery"]`
 
 Squash requires the resulting docker image to contain the mnt directory. Therefore, the base image must satisfy that requirement.
