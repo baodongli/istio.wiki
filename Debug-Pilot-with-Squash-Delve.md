@@ -37,6 +37,7 @@ make DEBUG=1 pilot
 sudo make DEBUG=1 docker.pilot
 sudo docker tag pilot:latest baodongli/pilot:
 sudo docker push baodongli/pilot:
+```
 
 # Debug Pilot
 
@@ -49,6 +50,7 @@ squash-client-mb7cv            1/1       Running   1          3d
 squash-client-pdfks            1/1       Running   1          3d
 squash-client-wjj8w            1/1       Running   0          3d
 squash-server-8dd6b6bf-sv9s5   1/1       Running   1          2d
+```
  ‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍‍
 * Edit istio pilot deployment
 
