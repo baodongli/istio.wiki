@@ -22,6 +22,7 @@ index 473152f..a9c6bb6 100644
 +FROM alpine
 ADD pilot-discovery /usr/local/bin/
 ENTRYPOINT ["/usr/local/bin/pilot-discovery"]
+```
 
 Squash requires the resulting docker image to contain the mnt directory. Therefore, the base image must satisfy that requirement.
 
