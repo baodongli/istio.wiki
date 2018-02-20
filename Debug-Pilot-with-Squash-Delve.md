@@ -69,13 +69,11 @@ istio-ca-78b58d7b5d-rmz6k        1/1       Running   0          4h
 istio-ingress-78545c5bc9-2b8t5   1/1       Running   0          4h
 istio-mixer-6f7db9c9fc-tnvdt     3/3       Running   0          4h
 istio-pilot-85bdbfc4dd-8qv9c     2/2       Running   0          57s
-‍‍‍‍‍‍```
 
 * invoke the squash command debug-container which has the format as below:
 
 ```
 squash --url=http://localhost:8001/api/v1/namespaces/squash/services/squash-server:http-squash-api/proxy/api/v2 debug-container --namespace <namespace> <docker-image-name> <pod-name> <container-name> dlv [--processName <process-name>]
-```
 
 The above command sends a request to squash to debug a container <container-name> that is running inside the pod <pod-name> in the namespace <namespace>. The container's image name must be specified that is matching exactly with the one used by the running container. Squash finds which worker node the container is running on and the process id. The squash client running on that worker node will then attach to the process. Optionally, the process name to be debugged can be specified if there are multiple processes running in the container.
 
